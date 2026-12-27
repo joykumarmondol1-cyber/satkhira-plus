@@ -124,9 +124,12 @@ export default function SignUp({ onBack, onSuccess }) {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         {/* লোগো ও সাতক্ষীরা প্লাস পরিচিতি মেসেজ */}
         <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-700 text-white font-bold text-2xl flex items-center justify-center shadow-sm mb-3">
-            স+
-          </div>
+          <img
+  src="/logo.jpeg"
+  alt="সাতক্ষীরা প্লাস লোগো"
+  className="w-20 h-20 mx-auto rounded-2xl object-cover shadow-md mb-3"
+/>
+
           <h2 className="text-xl font-bold text-gray-800">সাতক্ষীরা প্লাস+</h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
             সাতক্ষীরার সকল জরুরি সেবা, রক্তদান ও তথ্য এক জায়গায় পেতে এখনই আপনার অ্যাকাউন্ট তৈরি করুন।
