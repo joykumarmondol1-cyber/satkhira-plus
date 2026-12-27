@@ -10,6 +10,8 @@ import { supabase } from './supabaseClient';
 import DailyNews from './DailyNews';
 import BloodDonation from './BloodDonation';
 import SignUp from './SignUp';
+import UserProfile from './UserProfile';
+
 
 
 
@@ -39,6 +41,18 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedUpazila, setSelectedUpazila] = useState('সবগুলো');
   const [searchQuery, setSearchQuery] = useState('');
+    const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      setCurrentUser(data?.user ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setCurrentUser(session?.user ?? null);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
 
   // Supabase ডেটা স্টেট
   const [breakingNews, setBreakingNews] = useState(
@@ -221,7 +235,7 @@ export default function App() {
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
           <button
-  onClick={() => setPage('signup')}
+  onClick={() => setPage(currentUser ? 'profile' : 'signup')}
   title="আমার অ্যাকাউন্ট"
   className="p-2 rounded-lg hover:bg-emerald-800 transition shrink-0"
   aria-label="Account"
@@ -551,7 +565,17 @@ export default function App() {
           );
         })()}
         {page === 'blood' && <BloodDonation onBack={() => setPage('home')} />}
-          {page === 'signup' && <SignUp onBack={() => setPage('home')} onSuccess={() => setPage('home')} />}
+          {page === 'signup' && (
+  <SignUp
+    onBack={() => setPage('home')}
+    onSuccess={() => setPage('profile')}
+  />
+)}
+{page === 'profile' && (
+  <UserProfile onBack={() => setPage('home')} />
+)}
+
+
 
 
         {/* ================= যোগাযোগ পেজ ================= */}
