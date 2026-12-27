@@ -347,6 +347,8 @@ export default function App() {
                   onClick={() => {
   if (cat.id === 'add') setPage('contact');
   if (cat.id === 'emergency') setPage('emergency');
+  if (cat.id === 'doctor') setPage('doctor');
+
 }}
 
                   className="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-gray-100 hover:border-emerald-500 hover:shadow-md transition flex flex-col items-center justify-center text-center gap-2 sm:gap-3 group min-h-[110px] sm:min-h-[135px]"
@@ -414,6 +416,73 @@ export default function App() {
             </div>
           </div>
         )}
+                {/* ================= ডাক্তার ও হাসপাতাল পেজ ================= */}
+        {page === 'doctor' && (
+          <div className="w-full max-w-2xl mx-auto space-y-4 sm:space-y-5">
+            <button
+              onClick={() => setPage('home')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-emerald-700"
+            >
+              <ArrowLeft className="w-4 h-4" /> হোম পেজে ফিরে যান
+            </button>
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6">
+              <h2 className="text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+                <Stethoscope className="w-6 h-6 text-emerald-600" /> ডাক্তার ও হাসপাতাল
+              </h2>
+              <p className="text-sm text-gray-500 mb-5">
+                সাতক্ষীরার প্রধান হাসপাতাল ও জরুরি স্বাস্থ্যসেবা কেন্দ্রের তালিকা।
+              </p>
+
+              <div className="space-y-3">
+                {[
+                  {
+                    name: 'সাতক্ষীরা মেডিকেল কলেজ হাসপাতাল',
+                    type: 'সরকারি হাসপাতাল (২৪ ঘণ্টা জরুরি বিভাগ)',
+                    location: 'বাঁকাল, সাতক্ষীরা সদর',
+                    phone: '0471-62411',
+                  },
+                  {
+                    name: 'সাতক্ষীরা সদর হাসপাতাল',
+                    type: 'সরকারি জেনারেল হাসপাতাল',
+                    location: 'সাতক্ষীরা সদর',
+                    phone: '0471-63232',
+                  },
+                  {
+                    name: 'মা ও শিশু কল্যাণ কেন্দ্র',
+                    type: 'সরকারি স্বাস্থ্যকেন্দ্র',
+                    location: 'সাতক্ষীরা সদর',
+                    phone: '999',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50 hover:border-emerald-300 transition"
+                  >
+                    <div>
+                      <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs text-emerald-700 font-medium mt-0.5">
+                        {item.type}
+                      </p>
+                      <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">
+                        <MapPin className="w-3.5 h-3.5" /> {item.location}
+                      </p>
+                    </div>
+                    <a
+                      href={`tel:${item.phone}`}
+                      className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shrink-0"
+                    >
+                      <PhoneCall className="w-4 h-4" /> কল করুন
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
 
 
 
