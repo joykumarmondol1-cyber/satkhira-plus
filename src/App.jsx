@@ -244,7 +244,7 @@ export default function App() {
             <nav className="flex-1 p-3 space-y-1 text-sm">
               {[
                 { label: 'হোম পেজ', icon: Home, target: 'home' },
-                { label: 'আমার প্রোফাইল', icon: User, target: 'home' },
+                { label: 'আমার প্রোফাইল', icon: User, target: 'signup' },
                 { label: 'সাতক্ষীরা সম্পর্কে', icon: Info, target: 'home' },
                 { label: 'রক্তদাতা হিসেবে যুক্ত হোন', icon: Droplets, target: 'home' },
                 { label: 'বিজ্ঞাপন দিন', icon: Megaphone, target: 'contact' },
