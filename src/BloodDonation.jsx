@@ -226,8 +226,7 @@ export default function BloodDonation({ onBack }) {
             ))}
           </div>
         )}
-
-        {/* ট্যাব ৩: ডোনার হন ফর্ম */}
+                {/* ট্যাব ৩: ডোনার হন ফর্ম */}
         {activeTab === 'register' && (
           <form onSubmit={handleSubmit} className="space-y-4">
             {msg && (
@@ -244,7 +243,7 @@ export default function BloodDonation({ onBack }) {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="যেমন: মো. রাকিবুল ইসলাম"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 text-sm focus:outline-none focus:border-rose-500"
               />
             </div>
 
@@ -254,7 +253,7 @@ export default function BloodDonation({ onBack }) {
                 <select
                   value={form.blood_group}
                   onChange={(e) => setForm({ ...form, blood_group: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 text-sm focus:outline-none focus:border-rose-500"
                 >
                   {BLOOD_GROUPS.filter((g) => g !== 'সবগুলো').map((g) => (
                     <option key={g} value={g}>{g}</option>
@@ -267,7 +266,7 @@ export default function BloodDonation({ onBack }) {
                 <select
                   value={form.upazila}
                   onChange={(e) => setForm({ ...form, upazila: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 text-sm focus:outline-none focus:border-rose-500"
                 >
                   {UPAZILAS.map((u) => (
                     <option key={u} value={u}>{u}</option>
@@ -284,7 +283,7 @@ export default function BloodDonation({ onBack }) {
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="যেমন: 017XXXXXXXX"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 text-sm focus:outline-none focus:border-rose-500"
               />
             </div>
 
@@ -295,7 +294,7 @@ export default function BloodDonation({ onBack }) {
                 value={form.last_donated}
                 onChange={(e) => setForm({ ...form, last_donated: e.target.value })}
                 placeholder="যেমন: ১০ অক্টোবর ২০২৬ অথবা কখনো দেইনি"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 placeholder-gray-400 text-sm focus:outline-none focus:border-rose-500"
               />
             </div>
 
@@ -312,3 +311,4 @@ export default function BloodDonation({ onBack }) {
     </div>
   );
 }
+
