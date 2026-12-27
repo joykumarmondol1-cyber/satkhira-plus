@@ -344,7 +344,11 @@ export default function App() {
               {filteredCategories.map((cat) => (
                 <button
                   key={cat.id}
-                  onClick={() => cat.id === 'add' && setPage('contact')}
+                  onClick={() => {
+  if (cat.id === 'add') setPage('contact');
+  if (cat.id === 'emergency') setPage('emergency');
+}}
+
                   className="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-gray-100 hover:border-emerald-500 hover:shadow-md transition flex flex-col items-center justify-center text-center gap-2 sm:gap-3 group min-h-[110px] sm:min-h-[135px]"
                 >
                   <div className={`p-2.5 sm:p-3 rounded-xl ${cat.color} group-hover:scale-105 transition`}>
@@ -364,6 +368,53 @@ export default function App() {
             </div>
           </div>
         )}
+                {/* ================= জরুরি সেবা পেজ ================= */}
+        {page === 'emergency' && (
+          <div className="w-full max-w-2xl mx-auto space-y-4 sm:space-y-5">
+            <button
+              onClick={() => setPage('home')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-emerald-700"
+            >
+              <ArrowLeft className="w-4 h-4" /> হোম পেজে ফিরে যান
+            </button>
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6">
+              <h2 className="text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+                <AlertCircle className="w-6 h-6 text-red-600" /> জরুরি সেবা হেল্পলাইন
+              </h2>
+              <p className="text-sm text-gray-500 mb-5">
+                যেকোনো জরুরি প্রয়োজনে নিচের নম্বরগুলোতে ক্লিক করে সরাসরি কল করুন।
+              </p>
+
+              <div className="space-y-3">
+                {[
+                  { title: 'জাতীয় জরুরি সেবা (পুলিশ, ফায়ার, অ্যাম্বুলেন্স)', number: '999', color: 'bg-red-50 text-red-700 border-red-200' },
+                  { title: 'সরকারি তথ্য ও সেবা (হেল্পলাইন)', number: '333', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                  { title: 'নারী ও শিশু নির্যাতন প্রতিরোধ', number: '109', color: 'bg-purple-50 text-purple-700 border-purple-200' },
+                  { title: 'শিশু সহায়তা হেল্পলাইন', number: '1098', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+                  { title: 'দুদক (দুর্নীতি দমন কমিশন)', number: '106', color: 'bg-amber-50 text-amber-700 border-amber-200' },
+                  { title: 'দুর্যোগের আগাম বার্তা', number: '1090', color: 'bg-teal-50 text-teal-700 border-teal-200' },
+                ].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={`tel:${item.number}`}
+                    className={`flex items-center justify-between p-4 rounded-xl border transition hover:shadow-sm ${item.color}`}
+                  >
+                    <div>
+                      <h3 className="font-semibold text-sm sm:text-base">{item.title}</h3>
+                      <p className="text-xs opacity-80 mt-0.5">কল করতে এখানে ট্যাপ করুন</p>
+                    </div>
+                    <div className="flex items-center gap-2 font-bold text-lg">
+                      <PhoneCall className="w-5 h-5" />
+                      {item.number}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
 
 
 
