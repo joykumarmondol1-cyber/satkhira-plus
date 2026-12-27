@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import DailyNews from './DailyNews';
+import BloodDonation from './BloodDonation';
+
 
 
 const UPAZILAS = [
@@ -349,6 +351,8 @@ export default function App() {
   if (cat.id === 'add') setPage('contact');
   if (cat.id === 'emergency') setPage('emergency');
   if (cat.id === 'doctor') setPage('doctor');
+  if (cat.id === 'blood') setPage('blood');
+
 
 }}
 
@@ -535,12 +539,7 @@ export default function App() {
             </div>
           );
         })()}
-
-
-
-
-
-
+        {page === 'blood' && <BloodDonation onBack={() => setPage('home')} />}
 
         {/* ================= যোগাযোগ পেজ ================= */}
         {page === 'contact' && (
