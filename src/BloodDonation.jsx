@@ -70,7 +70,7 @@ export default function BloodDonation({ onBack }) {
     setSubmitting(false);
 
     if (error) {
-      setMsg('দুঃখিত, তথ্য সেভ হয়নি। আবার চেষ্টা করুন।');
+      setMsg('এরর: ' + error.message);
     } else {
       setMsg('অভিনন্দন! আপনার নাম সরাসরি রক্তদাতা তালিকায় যুক্ত হয়েছে।');
       setForm({ name: '', blood_group: 'O+', upazila: 'সাতক্ষীরা সদর', phone: '', last_donated: '' });
