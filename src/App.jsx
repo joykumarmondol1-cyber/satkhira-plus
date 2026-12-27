@@ -9,6 +9,8 @@ import {
 import { supabase } from './supabaseClient';
 import DailyNews from './DailyNews';
 import BloodDonation from './BloodDonation';
+import SignUp from './SignUp';
+
 
 
 
@@ -540,6 +542,8 @@ export default function App() {
           );
         })()}
         {page === 'blood' && <BloodDonation onBack={() => setPage('home')} />}
+          {page === 'signup' && <SignUp onBack={() => setPage('home')} onSuccess={() => setPage('home')} />}
+
 
         {/* ================= যোগাযোগ পেজ ================= */}
         {page === 'contact' && (
