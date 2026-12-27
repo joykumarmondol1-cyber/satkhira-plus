@@ -220,6 +220,15 @@ export default function App() {
             <Bell className="w-5 h-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
+          <button
+  onClick={() => setPage('signup')}
+  title="আমার অ্যাকাউন্ট"
+  className="p-2 rounded-lg hover:bg-emerald-800 transition shrink-0"
+  aria-label="Account"
+>
+  <User className="w-5 h-5" />
+</button>
+
         </div>
       </header>
 
@@ -270,7 +279,7 @@ export default function App() {
             </nav>
 
             <div className="p-4 border-t border-emerald-800 text-center space-y-3">
-              <p className="text-xs text-emerald-200">ডেভেলপড বাই: সাতক্ষীরা প্লাস টিম</p>
+              <p className="text-xs text-emerald-200">ডেভেলপড বাই: JOY KUMAR MONDAL</p>
               <button
                 onClick={() => setMenuOpen(false)}
                 className="w-full py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-sm font-semibold flex items-center justify-center gap-2 transition"
