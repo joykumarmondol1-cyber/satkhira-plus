@@ -7,6 +7,8 @@ import {
   LayoutDashboard, Trash2, CheckCircle, AlertCircle, Loader2
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import DailyNews from './DailyNews';
+
 
 const UPAZILAS = [
   'সবগুলো', 'সাতক্ষীরা সদর', 'শ্যামনগর', 'কলারোয়া', 'তালা', 'আশাশুনি', 'দেবহাটা', 'কালীগঞ্জ'
@@ -354,8 +356,16 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+
+            {/* ডেইলি নিউজ সেকশন */}
+            <div className="mt-8">
+              <DailyNews />
+            </div>
           </div>
         )}
+
+
 
         {/* ================= যোগাযোগ পেজ ================= */}
         {page === 'contact' && (
