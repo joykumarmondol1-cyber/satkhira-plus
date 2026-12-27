@@ -31,6 +31,7 @@ const CATEGORIES = [
 
 export default function App() {
   const [page, setPage] = useState('home'); // 'home' | 'contact' | 'admin'
+  const [healthTab, setHealthTab] = useState('govt');
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedUpazila, setSelectedUpazila] = useState('সবগুলো');
   const [searchQuery, setSearchQuery] = useState('');
@@ -417,71 +418,125 @@ export default function App() {
           </div>
         )}
                 {/* ================= ডাক্তার ও হাসপাতাল পেজ ================= */}
-        {page === 'doctor' && (
-          <div className="w-full max-w-2xl mx-auto space-y-4 sm:space-y-5">
-            <button
-              onClick={() => setPage('home')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-emerald-700"
-            >
-              <ArrowLeft className="w-4 h-4" /> হোম পেজে ফিরে যান
-            </button>
+        {page === 'doctor' && (() => {
+          const healthTabs = [
+            { id: 'govt', label: 'সরকারি হাসপাতাল' },
+            { id: 'private', label: 'বেসরকারি হাসপাতাল' },
+            { id: 'clinic', label: 'প্রাইভেট ক্লিনিক' },
+            { id: 'diagnostic', label: 'ডায়াগনস্টিক সেন্টার' },
+            { id: 'community', label: 'স্বাস্থ্যকেন্দ্র ও কমিউনিটি ক্লিনিক' },
+          ];
 
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
-                <Stethoscope className="w-6 h-6 text-emerald-600" /> ডাক্তার ও হাসপাতাল
-              </h2>
-              <p className="text-sm text-gray-500 mb-5">
-                সাতক্ষীরার প্রধান হাসপাতাল ও জরুরি স্বাস্থ্যসেবা কেন্দ্রের তালিকা।
-              </p>
+          const healthData = {
+            govt: [
+              { name: 'সাতক্ষীরা মেডিকেল কলেজ হাসপাতাল', type: 'সরকারি মেডিকেল কলেজ (২৪ ঘণ্টা জরুরি)', location: 'বাঁকাল, সাতক্ষীরা সদর', phone: '0471-62411' },
+              { name: 'সাতক্ষীরা সদর হাসপাতাল', type: 'জেলা জেনারেল হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '0471-63232' },
+              { name: 'কালীগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'কালীগঞ্জ, সাতক্ষীরা', phone: '01730-324771' },
+              { name: 'শ্যামনগর উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'শ্যামনগর, সাতক্ষীরা', phone: '01730-324772' },
+              { name: 'তালা উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'তালা, সাতক্ষীরা', phone: '01730-324773' },
+              { name: 'কলারোয়া উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'কলারোয়া, সাতক্ষীরা', phone: '01730-324774' },
+              { name: 'আশাশুনি উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'আশাশুনি, সাতক্ষীরা', phone: '01730-324775' },
+              { name: 'দেবহাটা উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', location: 'দেবহাটা, সাতক্ষীরা', phone: '01730-324776' },
+            ],
+            private: [
+              { name: 'সিবি হসপিটাল লিমিটেড', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'ইসলামী ব্যাংক কমিউনিটি হাসপাতাল', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '0471-65201' },
+              { name: 'সংগ্রাম মেডিকেল হাসপাতাল', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'বুশরা হাসপাতাল', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'সাতক্ষীরা ন্যাশনাল হাসপাতাল', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'গ্রামীণ আই হসপিটাল', type: 'চক্ষু হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'দৃষ্টি আই হসপিটাল', type: 'চক্ষু হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'হার্ট ফাউন্ডেশন অ্যান্ড ইনটেনসিভ কেয়ার হসপিটাল', type: 'হৃদরোগ হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'ডক্টরস ল্যাব অ্যান্ড হসপিটাল', type: 'বেসরকারি হাসপাতাল', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'নলতা হাসপাতাল', type: 'বেসরকারি হাসপাতাল', location: 'নলতা, কালীগঞ্জ', phone: '01711-000000' },
+            ],
+            clinic: [
+              { name: 'সাতক্ষীরা হার্ট ক্লিনিক', type: 'প্রাইভেট ক্লিনিক', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'নিউ লাইফ ক্লিনিক', type: 'প্রাইভেট ক্লিনিক', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'আদর্শ ক্লিনিক', type: 'প্রাইভেট ক্লিনিক', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+            ],
+            diagnostic: [
+              { name: 'পপুলার ডায়াগনস্টিক সেন্টার', type: 'ডায়াগনস্টিক সেন্টার', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'ইসলামী ব্যাংক ডায়াগনস্টিক সেন্টার', type: 'ডায়াগনস্টিক সেন্টার', location: 'সাতক্ষীরা সদর', phone: '0471-65201' },
+              { name: 'মেডিনোভা ডায়াগনস্টিক সেন্টার', type: 'ডায়াগনস্টিক সেন্টার', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+              { name: 'ল্যাব এইড ডায়াগনস্টিক', type: 'ডায়াগনস্টিক সেন্টার', location: 'সাতক্ষীরা সদর', phone: '01711-000000' },
+            ],
+            community: [
+              { name: 'মা ও শিশু কল্যাণ কেন্দ্র', type: 'সরকারি স্বাস্থ্যকেন্দ্র', location: 'সাতক্ষীরা সদর', phone: '999' },
+              { name: 'সদর ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র', type: 'ইউনিয়ন স্বাস্থ্যকেন্দ্র', location: 'সাতক্ষীরা সদর', phone: '16263' },
+              { name: 'কমিউনিটি ক্লিনিক (স্বাস্থ্য বাতায়ন)', type: 'গ্রামীণ কমিউনিটি ক্লিনিক', location: 'সাতক্ষীরার সকল ইউনিয়ন', phone: '16263' },
+            ],
+          };
 
-              <div className="space-y-3">
-                {[
-                  {
-                    name: 'সাতক্ষীরা মেডিকেল কলেজ হাসপাতাল',
-                    type: 'সরকারি হাসপাতাল (২৪ ঘণ্টা জরুরি বিভাগ)',
-                    location: 'বাঁকাল, সাতক্ষীরা সদর',
-                    phone: '0471-62411',
-                  },
-                  {
-                    name: 'সাতক্ষীরা সদর হাসপাতাল',
-                    type: 'সরকারি জেনারেল হাসপাতাল',
-                    location: 'সাতক্ষীরা সদর',
-                    phone: '0471-63232',
-                  },
-                  {
-                    name: 'মা ও শিশু কল্যাণ কেন্দ্র',
-                    type: 'সরকারি স্বাস্থ্যকেন্দ্র',
-                    location: 'সাতক্ষীরা সদর',
-                    phone: '999',
-                  },
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50 hover:border-emerald-300 transition"
-                  >
-                    <div>
-                      <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
-                        {item.name}
-                      </h3>
-                      <p className="text-xs text-emerald-700 font-medium mt-0.5">
-                        {item.type}
-                      </p>
-                      <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">
-                        <MapPin className="w-3.5 h-3.5" /> {item.location}
-                      </p>
-                    </div>
-                    <a
-                      href={`tel:${item.phone}`}
-                      className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shrink-0"
+          const currentList = healthData[healthTab] || [];
+
+          return (
+            <div className="w-full max-w-2xl mx-auto space-y-4 sm:space-y-5">
+              <button
+                onClick={() => setPage('home')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-emerald-700"
+              >
+                <ArrowLeft className="w-4 h-4" /> হোম পেজে ফিরে যান
+              </button>
+
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6">
+                <h2 className="text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+                  <Stethoscope className="w-6 h-6 text-emerald-600" /> ডাক্তার ও হাসপাতাল
+                </h2>
+                <p className="text-sm text-gray-500 mb-4">
+                  ক্যাটাগরি নির্বাচন করে সাতক্ষীরার হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক সেন্টারে যোগাযোগ করুন।
+                </p>
+
+                {/* আলাদা আলাদা ক্যাটাগরি বাটন */}
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {healthTabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setHealthTab(tab.id)}
+                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+                        healthTab === tab.id
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                          : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-emerald-300'
+                      }`}
                     >
-                      <PhoneCall className="w-4 h-4" /> কল করুন
-                    </a>
-                  </div>
-                ))}
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* নির্বাচিত ক্যাটাগরির লিস্ট */}
+                <div className="space-y-3">
+                  {currentList.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50 hover:border-emerald-300 transition"
+                    >
+                      <div>
+                        <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
+                          {item.name}
+                        </h3>
+                        <p className="text-xs text-emerald-700 font-medium mt-0.5">
+                          {item.type}
+                        </p>
+                        <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">
+                          <MapPin className="w-3.5 h-3.5" /> {item.location}
+                        </p>
+                      </div>
+                      <a
+                        href={`tel:${item.phone}`}
+                        className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shrink-0"
+                      >
+                        <PhoneCall className="w-4 h-4" /> কল করুন
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
+
+
 
 
 
